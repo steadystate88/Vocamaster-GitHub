@@ -1,5 +1,5 @@
 // Generated file list and build ID. Regenerate with node release.mjs.
-const BUILD = "d6033b2018779ae2847a";
+const BUILD = "69497b77c2d1aa432d62";
 const FILES = ["./","./app.js","./cloud.js","./drive.js","./files.js","./config.js","./records.js","./backup.js","./dashboard.js","./data.js","./device.js","./import.js","./learning.js","./library.js","./store.js","./sets.js","./study.js","./ui.js","./word.js","./style.css","./controls.css","./icons.svg","./icons-LICENSE.txt","./manifest.webmanifest","./vendor/cfb.js","./vendor/cfb-LICENSE.txt","./vendor/fflate.js","./vendor/fflate-LICENSE.txt","./icons/icon-180.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable.png"];
 const prefix = "vocamaster-files:" + self.registration.scope + ":";
 const cacheName = prefix + BUILD;
