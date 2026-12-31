@@ -7,6 +7,7 @@ import {$,notify} from "./ui.js";
 let status="Connecting…",detail="",last="",pending=0,choice,refresh,timer,running;
 const summary=db=>db.sets.length+" sets · "+db.sets.reduce((n,d)=>n+d.entries.length,0)+" expressions · "+db.events.length+" reviews";
 import * as drive from "./drive.js";
+import {clientId} from "./config.js";
 export function paint(){
   const indicator=$("#syncStatus");
   if(indicator){
@@ -18,7 +19,7 @@ export function paint(){
   if(!$("#cloudState")) return;
   $("#connectDrive").hidden=drive.connected();
   $("#disconnectDrive").hidden=!drive.connected();
-  $("#driveId").hidden=drive.connected();
+  $("#driveId").hidden=!!clientId || drive.connected();
   $("#syncNow").disabled=$("#saveCloud").disabled=!drive.connected();
   $("#cloudState").textContent=status+" · "+pending+" pending · Last sync: "+(last?new Date(last).toLocaleString():"not yet");
   $("#cloudDetail").textContent=detail;
@@ -135,7 +136,7 @@ export function cloudPanel(view){
   $("#driveId").value=drive.configured();
   if(navigator.onLine)drive.loadIdentity().catch(()=>{});
   bind($("#connectDrive"),async()=>{
-    await drive.connect($("#driveId").value.trim());
+    await drive.connect(clientId || $("#driveId").value.trim());
     choice=null;
     await sync();
   });
