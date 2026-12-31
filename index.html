@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102b43" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+    <script defer src="./vendor/cfb.js"></script>
+    <title>Vocamaster</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="controls.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body class="app">
+    <aside></aside>
+    <button class="veil" aria-label="Close menu" hidden></button>
+    <main>
+      <header></header>
+      <div id="view" aria-live="polite">Loading your library…</div>
+    </main>
+    <dialog id="editor"></dialog>
+    <output id="notice" role="status" hidden></output>
+  </body>
+</html>
